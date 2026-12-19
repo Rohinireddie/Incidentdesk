@@ -1,0 +1,13 @@
+# Optional: run MongoDB locally with Docker instead of installing it.
+#   docker compose up -d
+# Then use MONGODB_URI=mongodb://127.0.0.1:27017/incidentdesk (the default in .env.example).
+services:
+  mongo:
+    image: mongo:7
+    container_name: incidentdesk-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+volumes:
+  mongo-data:
